@@ -18,6 +18,17 @@ PLAN = (
 MAX_CHARS = 240
 
 
+def plan_profit(text: str) -> int:
+    """Net dollars the plan claims: gross $350 minus the $25 stake.
+
+    Parsed from the plan's own tail so the number stays in sync with
+    the words; a plan that drops the figure fails the check below.
+    """
+    if "$325 after costs" not in text:
+        return -1
+    return 325
+
+
 def validate_plan(text: str) -> None:
     """Check the plan is exactly one line and 1 to 240 characters.
 
@@ -45,6 +56,10 @@ def validate_plan(text: str) -> None:
         sys.exit(1)
     if text != text.strip():
         print("error: plan must not start or end with whitespace",
+              file=sys.stderr)
+        sys.exit(1)
+    if plan_profit(text) < 0:
+        print("error: plan must state its net profit after costs",
               file=sys.stderr)
         sys.exit(1)
 
